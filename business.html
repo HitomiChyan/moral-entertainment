@@ -31,39 +31,54 @@
         .feature-card p { color: var(--text-sub); font-size: 14px; line-height: 1.7; }
 
         /* 數據亮點統計列 */
-        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
         .stat-box { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(196, 148, 249, 0.25); border-radius: 12px; padding: 18px 16px; text-align: center; }
         .stat-num { font-size: 26px; font-weight: 800; background: var(--moral-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; margin-bottom: 4px; }
         .stat-label { font-size: 12.5px; color: var(--text-sub); letter-spacing: 1px; }
 
+        /* 產業分類篩選按鈕列 */
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+        .filter-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--text-sub); padding: 7px 16px; border-radius: 999px; font-size: 13.5px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 6px; }
+        .filter-btn:hover { border-color: var(--moral-purple); color: #fff; background: rgba(196, 148, 249, 0.12); }
+        .filter-btn.active { background: var(--moral-gradient); color: #050508; font-weight: 700; border-color: transparent; box-shadow: 0 4px 12px rgba(196, 148, 249, 0.3); }
+        .filter-count { font-size: 11px; opacity: 0.85; }
+
         /* 精品合併品牌案例卡片樣式 */
-        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; margin-top: 12px; }
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
         .case-card { background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.28) 100%); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
-        .case-card:hover { transform: translateY(-4px); border-color: rgba(196, 148, 249, 0.5); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+        .case-card:hover { transform: translateY(-4px); border-color: rgba(196, 148, 249, 0.45); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); }
+
+        /* 長期合作金框置頂高亮卡片 */
+        .case-card.featured-partner {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.07) 0%, rgba(168, 85, 247, 0.08) 50%, rgba(0, 0, 0, 0.38) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 6px 24px rgba(251, 191, 36, 0.08);
+        }
+        .case-card.featured-partner:hover {
+            border-color: #fbbf24;
+            box-shadow: 0 10px 28px rgba(251, 191, 36, 0.16);
+        }
         
         .case-header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
         .case-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
         .case-tag { font-size: 11.5px; background: rgba(142, 166, 255, 0.14); color: #a5b8ff; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
-        .case-wave-badge { font-size: 11.5px; background: linear-gradient(90deg, rgba(236, 72, 153, 0.22), rgba(168, 85, 247, 0.22)); border: 1px solid rgba(236, 72, 153, 0.4); color: #f9a8d4; padding: 2px 10px; border-radius: 20px; font-weight: bold; }
+        .case-gold-badge { font-size: 11.5px; background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(245, 158, 11, 0.18)); border: 1px solid rgba(251, 191, 36, 0.55); color: #fcd34d; padding: 2px 10px; border-radius: 20px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
         .case-date { font-size: 12px; color: var(--text-sub); }
 
-        .case-brand { font-size: 19px; font-weight: 700; color: #fff; margin-bottom: 14px; letter-spacing: 0.5px; }
+        .case-brand { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 14px; letter-spacing: 0.5px; }
         
-        .case-talents { font-size: 13px; color: #e4e4e7; background: rgba(255, 255, 255, 0.04); border-left: 3px solid var(--moral-pink); padding: 8px 12px; border-radius: 0 8px 8px 0; margin-bottom: 14px; line-height: 1.6; }
-        .case-talents span { color: var(--moral-pink); font-weight: bold; }
+        /* 合作藝人頭像徽章牆 */
+        .talent-roster-label { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .talent-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .talent-chip { display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); padding: 4px 11px 4px 5px; border-radius: 999px; font-size: 12.5px; color: #f4f4f5; text-decoration: none; transition: all 0.2s; }
+        a.talent-chip:hover { border-color: var(--moral-pink); background: rgba(236, 72, 153, 0.15); color: #fff; transform: translateY(-1px); }
+        .talent-chip-avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1px solid var(--moral-purple); background: #1a1a24; flex-shrink: 0; }
+        .talent-chip-fallback { width: 22px; height: 22px; border-radius: 50%; background: var(--moral-gradient); color: #050508; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
         /* 執行內容膠囊標籤 */
-        .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
-        .exec-pill { font-size: 12px; color: #d8b4fe; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.28); padding: 4px 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+        .pill-group { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+        .exec-pill { font-size: 12px; color: #d8b4fe; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.28); padding: 4px 11px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
         .exec-pill::before { content: "#"; color: var(--moral-pink); font-weight: bold; }
-
-        /* 底部 X 紀錄操作列 */
-        .case-footer { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-        .case-link { font-size: 12.5px; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); transition: all 0.2s; }
-        .case-link:hover { background: var(--moral-purple); color: #050508; font-weight: bold; }
-        .wave-links { display: flex; gap: 5px; flex-wrap: wrap; }
-        .wave-mini-btn { font-size: 11px; color: var(--text-sub); text-decoration: none; padding: 4px 8px; border-radius: 6px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.2s; }
-        .wave-mini-btn:hover { color: #fff; border-color: var(--moral-pink); background: rgba(236, 72, 153, 0.15); }
 
         @media (max-width: 640px) {
             .stats-bar { grid-template-columns: 1fr; }
@@ -173,7 +188,7 @@
                 </div>
             </div>
 
-            <!-- 精選工商合作案例區（自動合併同品牌＋膠囊標籤） -->
+            <!-- 精選工商合作案例區 -->
             <div class="section-block" id="case-studies-section">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px dashed var(--border-color); padding-bottom: 12px; margin-bottom: 20px;">
                     <h2 style="border: none; padding: 0; margin: 0;"><i class="fa-solid fa-briefcase"></i> 精選合作品牌實績 / CASE STUDIES</h2>
@@ -182,7 +197,7 @@
                     </a>
                 </div>
 
-                <!-- 自動統計數據列 -->
+                <!-- 數據亮點統計列 -->
                 <div id="case-stats-bar" class="stats-bar" style="display: none;">
                     <div class="stat-box">
                         <div id="stat-total-campaigns" class="stat-num">0</div>
@@ -198,7 +213,9 @@
                     </div>
                 </div>
 
-                <div class="section-desc">以下為寓意娛樂近期執行之品牌合作與遊戲推廣實績（同品牌多波段專案已自動彙整），點擊按鈕可直接檢視官方 X 執行紀錄：</div>
+                <!-- 產業分類篩選頁籤 -->
+                <div id="case-filter-tabs" class="filter-tabs" style="display: none;"></div>
+
                 <div id="case-grid" class="case-grid">
                     <div style="color: var(--text-sub); font-size: 14px;">合作實績載入中...</div>
                 </div>
@@ -233,127 +250,188 @@
 
     <script>
         const CASE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR29gz3QHmhDJfFIRsoDn-fGZMjUMoVdAlO7JWTPIcvLXaAdEfycPIQmDSbxVAiILfXQ4wAVh8rwsGG/pub?gid=1879298048&single=true&output=csv&t=" + Date.now();
+        // 同步讀取首頁的藝人名單試算表，自動配對藝人頭像與主頁連結
+        const TALENT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv&t=" + Date.now();
 
-        Papa.parse(CASE_CSV_URL, {
-            download: true,
-            header: true,
-            complete: function(results) {
-                const rawRows = results.data
-                    .filter(row => row.brand && row.brand.trim() !== "")
-                    .reverse(); // 讓最新日期排在前面
+        function resolveRootImgUrl(raw) {
+            if (!raw || raw.trim() === "") return "";
+            let url = raw.trim();
+            const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch) return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+            return url.replace(/^\.\.\//, '');
+        }
 
-                if (rawRows.length === 0) return;
+        let allMergedBrands = [];
+        let talentLookup = new Map();
 
-                // 依照品牌名稱自動合併多波段專案
-                const brandMap = new Map();
-                const allCategories = new Set();
-
-                rawRows.forEach(row => {
-                    // 統一去除《》符號與前後空白作為合併鍵值，避免同一品牌因括號差異被拆開
-                    const rawBrand = row.brand.trim();
-                    const cleanKey = rawBrand.replace(/[《》]/g, '').trim();
-                    const cat = row.category ? row.category.trim() : "";
-                    if (cat) allCategories.add(cat);
-
-                    if (!brandMap.has(cleanKey)) {
-                        brandMap.set(cleanKey, {
-                            displayName: rawBrand.startsWith('《') ? rawBrand : `《${rawBrand}》`,
-                            category: cat,
-                            dates: [],
-                            talentsSet: new Set(),
-                            pillsSet: new Set(),
-                            links: [],
-                            count: 0
-                        });
-                    }
-
-                    const group = brandMap.get(cleanKey);
-                    group.count += 1;
-                    if (!group.category && cat) group.category = cat;
-
-                    if (row.date && row.date.trim() !== "") {
-                        const d = row.date.trim();
-                        if (!group.dates.includes(d)) group.dates.push(d);
-                    }
-
-                    if (row.talents) {
-                        row.talents.split(/[\r\n、,，]+/).map(t => t.trim()).filter(Boolean).forEach(t => {
-                            group.talentsSet.add(t);
-                        });
-                    }
-
-                    // 把執行內容拆成乾淨的膠囊標籤（支援 / 、 ， 換行分隔）
-                    if (row.summary) {
-                        row.summary.split(/[\r\n\/、,，]+/).map(s => s.trim()).filter(Boolean).forEach(s => {
-                            group.pillsSet.add(s);
-                        });
-                    }
-
-                    if (row.x_link && row.x_link.trim() !== "") {
-                        const url = row.x_link.trim();
-                        if (!group.links.some(l => l.url === url)) {
-                            group.links.push({ url, date: row.date ? row.date.trim() : "" });
-                        }
-                    }
+        Promise.all([
+            new Promise(resolve => {
+                Papa.parse(CASE_CSV_URL, {
+                    download: true,
+                    header: true,
+                    complete: res => resolve(res.data)
                 });
+            }),
+            new Promise(resolve => {
+                Papa.parse(TALENT_CSV_URL, {
+                    download: true,
+                    header: true,
+                    complete: res => resolve(res.data)
+                });
+            })
+        ]).then(([caseRows, talentRows]) => {
+            // 1. 建立藝人名稱 -> { avatar, link } 對照表
+            talentRows.forEach(t => {
+                if (t.name && t.name.trim() !== "") {
+                    const cleanName = t.name.trim();
+                    talentLookup.set(cleanName, {
+                        avatar: resolveRootImgUrl(t.avatar),
+                        link: t.link ? t.link.trim() : ""
+                    });
+                }
+            });
 
-                const mergedBrands = Array.from(brandMap.values());
+            // 2. 整理並合併同品牌工商案例
+            const validRows = caseRows
+                .filter(row => row.brand && row.brand.trim() !== "")
+                .reverse();
 
-                // 更新上方數據亮點統計列
-                document.getElementById('stat-total-campaigns').textContent = `${rawRows.length}+`;
-                document.getElementById('stat-total-brands').textContent = `${mergedBrands.length}`;
-                document.getElementById('stat-total-categories').textContent = `${allCategories.size} 大領域`;
-                document.getElementById('case-stats-bar').style.display = 'grid';
+            if (validRows.length === 0) return;
 
-                // 渲染合併後的精品品牌卡片
-                document.getElementById('case-grid').innerHTML = mergedBrands.map(item => {
-                    const talentsText = Array.from(item.talentsSet).join('、');
-                    const pillsHtml = Array.from(item.pillsSet)
-                        .map(pill => `<span class="exec-pill">${pill}</span>`)
-                        .join('');
+            const brandMap = new Map();
+            const categoryCount = new Map();
 
-                    // 日期範圍顯示（若有多個月份則顯示起訖）
-                    let dateText = "";
-                    if (item.dates.length === 1) {
-                        dateText = item.dates[0];
-                    } else if (item.dates.length > 1) {
-                        dateText = `${item.dates[item.dates.length - 1]} – ${item.dates[0]}`;
-                    }
+            validRows.forEach(row => {
+                const rawBrand = row.brand.trim();
+                const cleanKey = rawBrand.replace(/[《》]/g, '').trim();
+                const cat = row.category ? row.category.trim() : "其他";
 
-                    // X 紀錄連結區：單波顯示「查看 X 執行紀錄」，多波顯示主按鈕 + 波段快選
-                    let linksHtml = "";
-                    if (item.links.length === 1) {
-                        linksHtml = `<a href="${item.links[0].url}" target="_blank" class="case-link"><i class="fa-brands fa-x-twitter"></i> 查看 X 執行紀錄</a>`;
-                    } else if (item.links.length > 1) {
-                        const extraWaves = item.links.slice(0, 4).map((lnk, idx) => 
-                            `<a href="${lnk.url}" target="_blank" class="wave-mini-btn" title="${lnk.date}">波段 ${item.links.length - idx}</a>`
-                        ).join('');
-                        linksHtml = `
-                            <a href="${item.links[0].url}" target="_blank" class="case-link"><i class="fa-brands fa-x-twitter"></i> 最新 X 紀錄</a>
-                            <div class="wave-links">${extraWaves}</div>
-                        `;
-                    }
+                if (!brandMap.has(cleanKey)) {
+                    brandMap.set(cleanKey, {
+                        displayName: rawBrand.startsWith('《') ? rawBrand : `《${rawBrand}》`,
+                        category: cat,
+                        dates: [],
+                        talentsSet: new Set(),
+                        pillsSet: new Set(),
+                        count: 0
+                    });
+                }
 
-                    return `
-                        <div class="case-card">
-                            <div>
-                                <div class="case-header-row">
-                                    <div class="case-badges">
-                                        ${item.category ? `<span class="case-tag">${item.category}</span>` : ''}
-                                        ${item.count > 1 ? `<span class="case-wave-badge"><i class="fa-solid fa-fire"></i> 累計 ${item.count} 波專案</span>` : ''}
-                                    </div>
-                                    ${dateText ? `<span class="case-date">${dateText}</span>` : ''}
-                                </div>
-                                <div class="case-brand">${item.displayName}</div>
-                                ${talentsText ? `<div class="case-talents"><span>合作陣容：</span>${talentsText}</div>` : ''}
-                                ${pillsHtml ? `<div class="pill-group">${pillsHtml}</div>` : ''}
-                            </div>
-                            ${linksHtml ? `<div class="case-footer">${linksHtml}</div>` : ''}
-                        </div>
-                    `;
-                }).join('');
-            }
+                const group = brandMap.get(cleanKey);
+                group.count += 1;
+
+                if (row.date && row.date.trim() !== "") {
+                    const d = row.date.trim();
+                    if (!group.dates.includes(d)) group.dates.push(d);
+                }
+
+                if (row.talents) {
+                    row.talents.split(/[\r\n、,，]+/).map(t => t.trim()).filter(Boolean).forEach(t => {
+                        group.talentsSet.add(t);
+                    });
+                }
+
+                if (row.summary) {
+                    row.summary.split(/[\r\n\/、,，]+/).map(s => s.trim()).filter(Boolean).forEach(s => {
+                        group.pillsSet.add(s);
+                    });
+                }
+            });
+
+            // 排序規則：長期合作（波段數 >= 2）置頂並按波段數高到低排列，單波專案維持最新日期在前的順序
+            allMergedBrands = Array.from(brandMap.values()).sort((a, b) => {
+                const aMulti = a.count >= 2 ? 1 : 0;
+                const bMulti = b.count >= 2 ? 1 : 0;
+                if (aMulti !== bMulti) return bMulti - aMulti;
+                if (aMulti && bMulti && a.count !== b.count) return b.count - a.count;
+                return 0;
+            });
+
+            // 統計各分類數量
+            allMergedBrands.forEach(b => {
+                categoryCount.set(b.category, (categoryCount.get(b.category) || 0) + 1);
+            });
+
+            // 更新數據統計列
+            document.getElementById('stat-total-campaigns').textContent = `${validRows.length}+`;
+            document.getElementById('stat-total-brands').textContent = `${allMergedBrands.length}`;
+            document.getElementById('stat-total-categories').textContent = `${categoryCount.size} 大領域`;
+            document.getElementById('case-stats-bar').style.display = 'grid';
+
+            // 渲染分類篩選頁籤
+            const tabsEl = document.getElementById('case-filter-tabs');
+            let tabsHtml = `<button class="filter-btn active" data-cat="ALL">全部實績 <span class="filter-count">(${allMergedBrands.length})</span></button>`;
+            categoryCount.forEach((cnt, cat) => {
+                tabsHtml += `<button class="filter-btn" data-cat="${cat}">${cat} <span class="filter-count">(${cnt})</span></button>`;
+            });
+            tabsEl.innerHTML = tabsHtml;
+            tabsEl.style.display = 'flex';
+
+            tabsEl.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabsEl.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderBrandCards(btn.getAttribute('data-cat'));
+                });
+            });
+
+            renderBrandCards("ALL");
         });
+
+        function renderBrandCards(selectedCategory) {
+            const filtered = selectedCategory === "ALL" 
+                ? allMergedBrands 
+                : allMergedBrands.filter(b => b.category === selectedCategory);
+
+            document.getElementById('case-grid').innerHTML = filtered.map(item => {
+                const isFeatured = item.count >= 2;
+                
+                // 生成帶有圓形頭像的藝人徽章
+                const talentChipsHtml = Array.from(item.talentsSet).map(name => {
+                    const info = talentLookup.get(name);
+                    const avatarHtml = (info && info.avatar)
+                        ? `<img src="${info.avatar}" alt="${name}" class="talent-chip-avatar" onerror="this.style.display='none'">`
+                        : `<span class="talent-chip-fallback">${name.charAt(0)}</span>`;
+
+                    if (info && info.link) {
+                        const isExternal = info.link.startsWith('http');
+                        return `<a href="${info.link}" ${isExternal ? 'target="_blank"' : ''} class="talent-chip" title="查看 ${name} 介紹">${avatarHtml}<span>${name}</span></a>`;
+                    }
+                    return `<span class="talent-chip">${avatarHtml}<span>${name}</span></span>`;
+                }).join('');
+
+                const pillsHtml = Array.from(item.pillsSet)
+                    .map(pill => `<span class="exec-pill">${pill}</span>`)
+                    .join('');
+
+                let dateText = "";
+                if (item.dates.length === 1) {
+                    dateText = item.dates[0];
+                } else if (item.dates.length > 1) {
+                    dateText = `${item.dates[item.dates.length - 1]} – ${item.dates[0]}`;
+                }
+
+                return `
+                    <div class="case-card ${isFeatured ? 'featured-partner' : ''}">
+                        <div>
+                            <div class="case-header-row">
+                                <div class="case-badges">
+                                    ${item.category ? `<span class="case-tag">${item.category}</span>` : ''}
+                                    ${isFeatured ? `<span class="case-gold-badge"><i class="fa-solid fa-crown"></i> 長期合作 · 累計 ${item.count} 波</span>` : ''}
+                                </div>
+                                ${dateText ? `<span class="case-date">${dateText}</span>` : ''}
+                            </div>
+                            <div class="case-brand">${item.displayName}</div>
+                            ${talentChipsHtml ? `
+                                <div class="talent-roster-label"><i class="fa-solid fa-users"></i> 合作藝人陣容</div>
+                                <div class="talent-chips">${talentChipsHtml}</div>
+                            ` : ''}
+                        </div>
+                        ${pillsHtml ? `<div class="pill-group">${pillsHtml}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
     </script>
 </body>
 </html>
