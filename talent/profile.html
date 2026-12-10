@@ -8,34 +8,45 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
-        /* 上下兩層式主卡片：上方全寬三視圖橫幅，下方左右分欄 */
+        /* 主卡片：由上而下單欄流暢排版 */
         .profile-card { background: var(--surface); border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 32px; overflow: hidden; }
         
         .profile-banner-wrap { background: linear-gradient(180deg, rgba(168, 85, 247, 0.08) 0%, rgba(0, 0, 0, 0.35) 100%); padding: 32px 40px 24px; border-bottom: 1px solid var(--border-color); display: none; justify-content: center; }
-        .profile-avatar { width: 100%; max-width: 760px; height: auto; object-fit: contain; border-radius: 12px; border: 2px solid var(--moral-purple); background: #1a1a24; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+        .profile-avatar { width: 100%; max-width: 780px; height: auto; object-fit: contain; border-radius: 12px; border: 2px solid var(--moral-purple); background: #1a1a24; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
 
-        .profile-body-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; padding: 36px 40px; align-items: stretch; }
-        .profile-main-col { display: flex; flex-direction: column; justify-content: space-between; }
-        .profile-main-col h1 { font-size: 32px; color: var(--moral-pink); margin-bottom: 8px; }
+        .profile-content-wrap { padding: 36px 40px; display: flex; flex-direction: column; gap: 28px; }
         
-        /* 加長版自我介紹框 */
-        .profile-desc { font-size: 15.5px; color: #e4e4e7; line-height: 1.95; margin: 18px 0 22px; background: rgba(0, 0, 0, 0.24); padding: 20px 22px; border-radius: 12px; border-left: 3px solid var(--moral-purple); flex: 1; }
+        /* 藝人標題與全寬加長版自我介紹 */
+        .profile-header-top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+        .profile-header-top h1 { font-size: 34px; color: var(--moral-pink); margin-bottom: 8px; }
+        
+        .profile-desc { font-size: 15.5px; color: #e4e4e7; line-height: 1.95; background: rgba(0, 0, 0, 0.24); padding: 22px 26px; border-radius: 12px; border-left: 4px solid var(--moral-purple); width: 100%; }
 
-        /* 右欄：基本資料 2 欄卡片網格 */
-        .profile-specs-col { background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 22px; display: none; flex-direction: column; }
-        .specs-col-title { font-size: 13.5px; font-weight: bold; color: #fff; letter-spacing: 1px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); display: flex; align-items: center; gap: 8px; }
+        /* 社群圖示與週邊商店按鈕並排區 */
+        .profile-links-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .talent-socials { display: flex; gap: 12px; flex-wrap: wrap; }
+        .talent-social-icon { width: 42px; height: 42px; border-radius: 10px; display: none; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .talent-social-icon:hover { transform: translateY(-3px); }
+
+        .store-btns-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-store { background: transparent; border: 2px solid var(--moral-pink); color: var(--moral-pink); padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+        .btn-store:hover { background: var(--moral-pink); color: #000; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3); }
+
+        /* 下方全寬基本檔案區（3 欄 × 2 列共 6 格） */
+        .profile-specs-section { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 24px 26px; display: none; }
+        .specs-col-title { font-size: 14px; font-weight: bold; color: #fff; letter-spacing: 1px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px dashed rgba(255, 255, 255, 0.1); display: flex; align-items: center; gap: 8px; }
         .specs-col-title i { color: var(--moral-purple); }
-        .basic-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; flex: 1; }
-        .basic-info-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: left; }
-        .basic-info-label { font-size: 11.5px; color: var(--moral-purple); font-weight: bold; letter-spacing: 0.5px; }
-        .basic-info-val { font-size: 14.5px; color: #f4f4f5; font-weight: 500; }
+        .basic-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .basic-info-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px; text-align: left; }
+        .basic-info-label { font-size: 12px; color: var(--moral-purple); font-weight: bold; letter-spacing: 0.5px; }
+        .basic-info-val { font-size: 15px; color: #f4f4f5; font-weight: 500; }
 
-        /* 嵌在基本資料網格裡的世界觀互動格（填補第6格） */
+        /* 嵌在基本資料網格裡的世界觀互動格（第6格） */
         .basic-info-lore-card {
             background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(236, 72, 153, 0.12));
             border: 1.5px solid rgba(168, 85, 247, 0.55);
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 14px 16px;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -53,16 +64,6 @@
         }
         .basic-info-lore-card .basic-info-label { color: var(--moral-pink); display: flex; align-items: center; justify-content: space-between; }
         .basic-info-lore-card .basic-info-val { color: #fff; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-
-        /* 行動按鈕列（多間週邊商店） */
-        .action-btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
-        .store-btns-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn-store { background: transparent; border: 2px solid var(--moral-pink); color: var(--moral-pink); padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
-        .btn-store:hover { background: var(--moral-pink); color: #000; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3); }
-
-        .talent-socials { display: flex; gap: 12px; margin: 18px 0; flex-wrap: wrap; }
-        .talent-social-icon { width: 40px; height: 40px; border-radius: 10px; display: none; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; transition: transform 0.2s; }
-        .talent-social-icon:hover { transform: translateY(-3px); }
 
         /* 世界觀設定彈出視窗 (Modal) */
         .lore-modal-overlay { position: fixed; inset: 0; background: rgba(5, 5, 10, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
@@ -98,12 +99,13 @@
 
         @media (max-width: 860px) {
             .profile-banner-wrap { padding: 20px; }
-            .profile-body-grid { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
-            .profile-main-col { text-align: center; }
-            .profile-desc { text-align: left; }
-            .talent-socials, .action-btn-group, .store-btns-wrap { justify-content: center; }
+            .profile-content-wrap { padding: 24px; }
+            .basic-info-grid { grid-template-columns: repeat(2, 1fr); }
             .talent-feed-section { padding: 20px; }
             .tweet-card { padding: 14px; }
+        }
+        @media (max-width: 520px) {
+            .basic-info-grid { grid-template-columns: 1fr; }
         }
 
         .sidebar-contact-info { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-sub); line-height: 1.6; }
@@ -146,14 +148,14 @@
             <a href="../index.html" style="color: var(--text-sub); text-decoration: none; display: inline-block; margin-bottom: 20px;"><i class="fa-solid fa-arrow-left"></i> 返回首頁</a>
             
             <div class="profile-card">
-                <!-- 上方全寬三視圖橫幅 -->
+                <!-- 第一層：全寬三視圖橫幅 -->
                 <div id="talent-banner-wrap" class="profile-banner-wrap">
                     <img id="talent-img" src="" alt="藝人三視圖" class="profile-avatar">
                 </div>
                 
-                <!-- 下方左右分欄：左欄加長介紹與連結、右欄基本資料卡（含世界觀設定格） -->
-                <div class="profile-body-grid">
-                    <div class="profile-main-col">
+                <!-- 第二層：全寬藝人介紹 ＋ 社群與週邊商店列 ＋ 下方基本檔案網格 -->
+                <div class="profile-content-wrap">
+                    <div class="profile-header-top">
                         <div>
                             <h1 id="talent-name">資料載入中...</h1>
                             <p id="talent-subtitle" style="letter-spacing: 2px; color: var(--text-sub); display: none;">
@@ -161,31 +163,31 @@
                                 所屬旗下藝人
                             </p>
                         </div>
-                        
-                        <div id="talent-desc" class="profile-desc" style="display: none;"></div>
+                    </div>
+                    
+                    <!-- 獨享全寬的自我介紹框 -->
+                    <div id="talent-desc" class="profile-desc" style="display: none;"></div>
 
-                        <div>
-                            <div class="talent-socials">
-                                <a href="#" class="talent-social-icon" style="background:#ff0000; color:#fff;" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                                <a href="#" class="talent-social-icon" style="background:#9146ff; color:#fff;" target="_blank" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                                <a href="#" class="talent-social-icon" style="background:#000; color:#fff; border: 1px solid #333;" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                                <a href="#" class="talent-social-icon" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#fff;" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                                <a href="#" class="talent-social-icon" style="background:#000; color:#fff; border: 1px solid #333;" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
-                                <a href="#" class="talent-social-icon" style="background:#5865F2; color:#fff;" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
-                            </div>
+                    <!-- 社群連結與多間週邊商店並排 -->
+                    <div class="profile-links-bar">
+                        <div class="talent-socials">
+                            <a href="#" class="talent-social-icon" style="background:#ff0000; color:#fff;" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                            <a href="#" class="talent-social-icon" style="background:#9146ff; color:#fff;" target="_blank" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
+                            <a href="#" class="talent-social-icon" style="background:#000; color:#fff; border: 1px solid #333;" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="#" class="talent-social-icon" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#fff;" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="talent-social-icon" style="background:#000; color:#fff; border: 1px solid #333;" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
+                            <a href="#" class="talent-social-icon" style="background:#5865F2; color:#fff;" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                        </div>
 
-                            <div class="action-btn-group">
-                                <div id="talent-store-wrap" class="store-btns-wrap">
-                                    <a href="#" class="btn-store" style="opacity: 0.5; pointer-events: none;">
-                                        <i class="fa-solid fa-cart-shopping"></i> 週邊商店建置中...
-                                    </a>
-                                </div>
-                            </div>
+                        <div id="talent-store-wrap" class="store-btns-wrap">
+                            <a href="#" class="btn-store" style="opacity: 0.5; pointer-events: none;">
+                                <i class="fa-solid fa-cart-shopping"></i> 週邊商店建置中...
+                            </a>
                         </div>
                     </div>
 
-                    <!-- 右欄：基本資料卡片網格 -->
-                    <div id="talent-specs-col" class="profile-specs-col">
+                    <!-- 第三層：下方全寬基本檔案區（3 欄 × 2 列共 6 格） -->
+                    <div id="talent-specs-section" class="profile-specs-section">
                         <div class="specs-col-title">
                             <i class="fa-solid fa-id-card"></i>
                             <span>基本檔案 / PROFILE</span>
@@ -195,7 +197,7 @@
                 </div>
             </div>
 
-            <!-- 推文風格最新公告動態牆 -->
+            <!-- 第四層：推文風格最新公告動態牆 -->
             <section id="talent-feed-section" class="talent-feed-section">
                 <div class="talent-feed-header">
                     <i class="fa-solid fa-feather-pointed"></i>
@@ -237,14 +239,12 @@
             return url;
         }
 
-        // 世界觀彈窗控制
         const loreModal = document.getElementById('lore-modal');
         document.getElementById('lore-modal-close').addEventListener('click', () => loreModal.classList.remove('open'));
         loreModal.addEventListener('click', (e) => {
             if (e.target === loreModal) loreModal.classList.remove('open');
         });
 
-        // 1. 讀取藝人基本資料
         const profilePromise = new Promise(resolve => {
             Papa.parse(PROFILE_CSV_URL, {
                 download: true,
@@ -273,7 +273,6 @@
                         descEl.style.display = 'block';
                     }
 
-                    // 渲染右欄基本資料卡 + 把世界觀設定直接嵌進基本資料網格（填滿對稱格數）
                     const hasBasicInfo = talent.basic_info && talent.basic_info.trim() !== "";
                     const hasLore = talent.lore_content && talent.lore_content.trim() !== "";
 
@@ -308,7 +307,7 @@
 
                         const gridEl = document.getElementById('talent-basic-grid');
                         gridEl.innerHTML = gridHtml;
-                        document.getElementById('talent-specs-col').style.display = 'flex';
+                        document.getElementById('talent-specs-section').style.display = 'block';
 
                         const inlineLoreBtn = document.getElementById('inline-lore-card-btn');
                         if (inlineLoreBtn) {
@@ -316,7 +315,6 @@
                         }
                     }
 
-                    // 渲染上方全寬三視圖橫幅
                     const profileImgUrl = resolveImgUrl(talent.profile_image || talent.avatar);
                     if (profileImgUrl !== "") {
                         const imgEl = document.getElementById('talent-img');
@@ -343,7 +341,6 @@
                         }
                     });
 
-                    // 支援多個週邊商店（單一網址 或 多行「商店名稱：網址」）
                     if (talent.store_url && talent.store_url.trim() !== "") {
                         const storeLines = talent.store_url.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
                         const storeHtml = storeLines.map(line => {
@@ -369,7 +366,6 @@
             });
         });
 
-        // 2. 讀取推文動態牆
         Promise.all([
             profilePromise,
             new Promise(resolve => {
