@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旗下藝人介紹 | MORAL 寓意娛樂</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style>
+        .profile-header { display: flex; gap: 40px; background: var(--surface); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 40px; align-items: flex-start; min-height: 360px; }
+        .profile-avatar { width: 400px; max-width: 100%; height: auto; object-fit: contain; border-radius: 12px; border: 2px solid var(--moral-purple); background: #1a1a24; display: none; }
+        .profile-info h1 { font-size: 32px; color: var(--moral-pink); margin-bottom: 8px; }
+        .profile-desc { font-size: 15px; color: var(--text-sub); line-height: 1.8; margin: 20px 0; background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px; border-left: 3px solid var(--moral-purple); }
+        .talent-socials { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+        .talent-social-icon { width: 40px; height: 40px; border-radius: 10px; display: none; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; transition: transform 0.2s; }
+        .talent-social-icon:hover { transform: translateY(-3px); }
+        .btn-store { background: transparent; border: 2px solid var(--moral-pink); color: var(--moral-pink); padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
+        .btn-store:hover { background: var(--moral-pink); color: #000; }
+        @media (max-width: 768px) { .profile-header { flex-direction: column; align-items: center; text-align: center; } .talent-socials { justify-content: center; } }
+
+        .sidebar-contact-info { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+        .sidebar-contact-info strong { color: #fff; display: block; margin-bottom: 4px; }
+        .site-footer { margin-top: 60px; padding: 30px 0; border-top: 1px solid var(--border-color); text-align: center; font-size: 12px; color: var(--text-sub); }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../index.html"><img src="../images/IMG_7225.png" alt="MORAL" class="sidebar-logo"></a>
+            <ul class="nav-menu">
+                <li><a href="../index.html">首頁 / Home</a></li>
+                <li><a href="../business.html">工商合作 / Business</a></li>
+                <li><a href="../guidelines.html">社群規範 / Guidelines</a></li>
+                <li><a href="../audition.html">藝人徵選 / Audition</a></li>
+                <li><a href="../partner.html">合作夥伴 / Partner</a></li>
+            </ul>
+            
+            <div class="official-socials">
+                <div class="social-title">OFFICIAL LINKS</div>
+                <div class="social-grid">
+                    <a href="https://www.facebook.com/profile.php?id=61594036010677" class="social-icon" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/moral.entertainment.co/" class="social-icon" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.threads.com/@moral.entertainment.co" class="social-icon" target="_blank"><i class="fa-brands fa-threads"></i></a>
+                    <a href="https://x.com/moralentertain" class="social-icon" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://discord.gg/QrUsnqxXQa" class="social-icon" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                    <a href="https://www.twitch.tv/moralentertainment" class="social-icon" target="_blank"><i class="fa-brands fa-twitch"></i></a>
+                    <a href="mailto:moral.entertainment.co@gmail.com" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="sidebar-contact-info">
+                <strong>聯絡我們 / Contact</strong>
+                信箱：moral.entertainment.co@gmail.com
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <a href="../index.html" style="color: var(--text-sub); text-decoration: none; display: inline-block; margin-bottom: 20px;"><i class="fa-solid fa-arrow-left"></i> 返回首頁</a>
+            
+            <div class="profile-header">
+                <img id="talent-img" src="" alt="藝人立繪" class="profile-avatar">
+                
+                <div class="profile-info">
+                    <h1 id="talent-name">資料載入中...</h1>
+                    <p id="talent-subtitle" style="letter-spacing: 2px; color: var(--text-sub); display: none;">
+                        <span id="talent-status" style="background: var(--moral-purple); color: #000; padding: 2px 8px; border-radius: 4px; margin-right: 8px; font-weight: bold;"></span> 
+                        所屬旗下藝人
+                    </p>
+                    
+                    <div id="talent-desc" class="profile-desc" style="display: none;"></div>
+
+                    <div class="talent-socials">
+                        <a href="#" class="talent-social-icon" style="background:#ff0000; color:#fff;" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="talent-social-icon" style="background:#9146ff; color:#fff;" target="_blank" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
+                        <a href="#" class="talent-social-icon" style="background:#000; color:#fff; border: 1px solid #333;" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="talent-social-icon" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color:#fff;" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="talent-social-icon" style="background:#000; color:#fff; border: 1px solid #333;" target="_blank" title="Threads"><i class="fa-brands fa-threads"></i></a>
+                        <a href="#" class="talent-social-icon" style="background:#5865F2; color:#fff;" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                    </div>
+
+                    <a href="#" class="btn-store" target="_blank" style="opacity: 0.5; pointer-events: none;">
+                        <i class="fa-solid fa-cart-shopping"></i> 週邊商店建置中...
+                    </a>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <p>© 2026 MORAL Entertainment. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv";
+        
+        // 自動從網址讀取 ?name=xxx，若未指定則預設為愛爾梅爾
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetName = urlParams.get('name') || "愛爾梅爾";
+
+        Papa.parse(SHEET_CSV_URL, {
+            download: true,
+            header: true,
+            complete: function(results) {
+                const talent = results.data.find(row => row.name && row.name.trim() === targetName.trim());
+                if (!talent) {
+                    document.getElementById('talent-name').textContent = "找不到該藝人資料";
+                    return;
+                }
+
+                const displayName = (talent.full_name && talent.full_name.trim() !== "") ? talent.full_name.trim() : talent.name.trim();
+                document.title = `${displayName} | MORAL 寓意娛樂`;
+                document.getElementById('talent-name').textContent = displayName;
+
+                if (talent.status && talent.status.trim() !== "") {
+                    document.getElementById('talent-status').textContent = talent.status.trim();
+                    document.getElementById('talent-subtitle').style.display = 'block';
+                }
+
+                if (talent.desc && talent.desc.trim() !== "") {
+                    const descEl = document.getElementById('talent-desc');
+                    descEl.innerHTML = talent.desc.trim().replace(/\n/g, '<br>');
+                    descEl.style.display = 'block';
+                }
+
+                // 若未填 profile_image，自動嘗試沿用首頁的 avatar 圖片
+                let rawImg = (talent.profile_image && talent.profile_image.trim() !== "") ? talent.profile_image.trim() : (talent.avatar ? talent.avatar.trim() : "");
+                if (rawImg !== "") {
+                    const driveMatch = rawImg.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                    if (driveMatch) {
+                        rawImg = `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+                    } else if (!rawImg.startsWith('http') && !rawImg.startsWith('../')) {
+                        rawImg = `../${rawImg}`;
+                    }
+                    const imgEl = document.getElementById('talent-img');
+                    imgEl.src = rawImg;
+                    imgEl.alt = displayName;
+                    imgEl.style.display = 'block';
+                }
+
+                const socialMap = {
+                    'YouTube': talent.youtube,
+                    'Twitch': talent.twitch,
+                    'X (Twitter)': talent.x,
+                    'Instagram': talent.instagram,
+                    'Threads': talent.threads,
+                    'Discord': talent.discord
+                };
+
+                document.querySelectorAll('.talent-social-icon').forEach(icon => {
+                    const platform = icon.getAttribute('title');
+                    const link = socialMap[platform];
+                    if (link && link.trim() !== "") {
+                        icon.href = link.trim();
+                        icon.style.display = 'flex';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
