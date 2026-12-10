@@ -9,7 +9,17 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         .profile-header { display: flex; gap: 40px; background: var(--surface); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 32px; align-items: flex-start; min-height: 360px; }
-        .profile-avatar { width: 400px; max-width: 100%; height: auto; object-fit: contain; border-radius: 12px; border: 2px solid var(--moral-purple); background: #1a1a24; display: none; }
+        
+        /* 左欄視覺與 PV 影片容器 */
+        .profile-media-col { width: 400px; max-width: 100%; flex-shrink: 0; display: flex; flex-direction: column; gap: 18px; }
+        .profile-avatar { width: 100%; height: auto; object-fit: contain; border-radius: 12px; border: 2px solid var(--moral-purple); background: #1a1a24; display: none; }
+        
+        .pv-card { display: none; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 12px; overflow: hidden; }
+        .pv-card-header { padding: 9px 14px; font-size: 12.5px; font-weight: bold; color: #e9d5ff; background: rgba(168, 85, 247, 0.14); display: flex; align-items: center; gap: 7px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+        .pv-card-header i { color: #ff4d4f; }
+        .pv-embed-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
+        .pv-embed-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
         .profile-info { flex: 1; min-width: 0; }
         .profile-info h1 { font-size: 32px; color: var(--moral-pink); margin-bottom: 8px; }
         .profile-desc { font-size: 15px; color: var(--text-sub); line-height: 1.8; margin: 16px 0 20px; background: rgba(0,0,0,0.2); padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--moral-purple); }
@@ -20,12 +30,14 @@
         .basic-info-label { font-size: 11.5px; color: var(--moral-purple); font-weight: bold; letter-spacing: 0.5px; }
         .basic-info-val { font-size: 14px; color: #f4f4f5; font-weight: 500; }
 
-        /* 行動按鈕列（世界觀設定 + 週邊商店） */
+        /* 行動按鈕列（世界觀設定 + 多間週邊商店） */
         .action-btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
         .btn-lore { background: rgba(168, 85, 247, 0.16); border: 2px solid var(--moral-purple); color: #e9d5ff; padding: 11px 22px; border-radius: 8px; font-weight: bold; font-size: 14.5px; cursor: pointer; display: none; align-items: center; gap: 8px; transition: all 0.2s; }
         .btn-lore:hover { background: var(--moral-purple); color: #050508; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35); }
+        
+        .store-btns-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
         .btn-store { background: transparent; border: 2px solid var(--moral-pink); color: var(--moral-pink); padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; }
-        .btn-store:hover { background: var(--moral-pink); color: #000; }
+        .btn-store:hover { background: var(--moral-pink); color: #000; transform: translateY(-2px); box-shadow: 0 4px 14px rgba(236, 72, 153, 0.3); }
 
         .talent-socials { display: flex; gap: 12px; margin: 20px 0; flex-wrap: wrap; }
         .talent-social-icon { width: 40px; height: 40px; border-radius: 10px; display: none; align-items: center; justify-content: center; font-size: 18px; text-decoration: none; transition: transform 0.2s; }
@@ -63,9 +75,10 @@
         .tweet-link-btn { font-size: 13px; color: var(--moral-pink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: rgba(236, 72, 153, 0.1); transition: background 0.2s; }
         .tweet-link-btn:hover { background: rgba(236, 72, 153, 0.22); }
 
-        @media (max-width: 768px) {
+        @media (max-width: 860px) {
             .profile-header { flex-direction: column; align-items: center; text-align: center; padding: 24px; }
-            .talent-socials, .action-btn-group { justify-content: center; }
+            .profile-media-col { width: 100%; max-width: 440px; }
+            .talent-socials, .action-btn-group, .store-btns-wrap { justify-content: center; }
             .talent-feed-section { padding: 20px; }
             .tweet-card { padding: 14px; }
         }
@@ -110,8 +123,22 @@
             <a href="../index.html" style="color: var(--text-sub); text-decoration: none; display: inline-block; margin-bottom: 20px;"><i class="fa-solid fa-arrow-left"></i> 返回首頁</a>
             
             <div class="profile-header">
-                <img id="talent-img" src="" alt="藝人立繪" class="profile-avatar">
+                <!-- 左欄：三視圖 + 代表作/出道 PV 影片框 -->
+                <div class="profile-media-col">
+                    <img id="talent-img" src="" alt="藝人立繪" class="profile-avatar">
+                    
+                    <div id="talent-pv-card" class="pv-card">
+                        <div class="pv-card-header">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span>精選影片 / FEATURED PV</span>
+                        </div>
+                        <div class="pv-embed-wrap">
+                            <iframe id="talent-pv-iframe" src="" title="藝人精選影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
                 
+                <!-- 右欄：藝人基本資訊、社群與按鈕 -->
                 <div class="profile-info">
                     <h1 id="talent-name">資料載入中...</h1>
                     <p id="talent-subtitle" style="letter-spacing: 2px; color: var(--text-sub); display: none;">
@@ -137,9 +164,11 @@
                         <button id="talent-lore-btn" type="button" class="btn-lore">
                             <i class="fa-solid fa-book-open"></i> <span id="lore-btn-label">世界觀設定</span>
                         </button>
-                        <a id="talent-store-btn" href="#" class="btn-store" target="_blank" style="opacity: 0.5; pointer-events: none;">
-                            <i class="fa-solid fa-cart-shopping"></i> 週邊商店建置中...
-                        </a>
+                        <div id="talent-store-wrap" class="store-btns-wrap">
+                            <a href="#" class="btn-store" style="opacity: 0.5; pointer-events: none;">
+                                <i class="fa-solid fa-cart-shopping"></i> 週邊商店建置中...
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -186,6 +215,14 @@
             return url;
         }
 
+        // 將各種 YouTube 網址轉換為 embed 嵌入網址
+        function resolveYoutubeEmbed(raw) {
+            if (!raw || raw.trim() === "") return "";
+            const url = raw.trim();
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? `https://www.youtube.com/embed/${match[1]}` : "";
+        }
+
         // 世界觀彈窗控制
         const loreModal = document.getElementById('lore-modal');
         document.getElementById('talent-lore-btn').addEventListener('click', () => loreModal.classList.add('open'));
@@ -223,7 +260,7 @@
                         descEl.style.display = 'block';
                     }
 
-                    // 渲染基本資料格 (basic_info，支援「項目標題：內容」多行填寫)
+                    // 渲染基本資料格
                     if (talent.basic_info && talent.basic_info.trim() !== "") {
                         const lines = talent.basic_info.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
                         if (lines.length > 0) {
@@ -241,7 +278,7 @@
                         }
                     }
 
-                    // 渲染世界觀設定按鈕與彈窗內容 (lore_content)
+                    // 渲染世界觀設定按鈕與彈窗內容
                     if (talent.lore_content && talent.lore_content.trim() !== "") {
                         const loreTitle = (talent.lore_title && talent.lore_title.trim() !== "") ? talent.lore_title.trim() : "世界觀設定";
                         document.getElementById('lore-btn-label').textContent = loreTitle;
@@ -250,12 +287,19 @@
                         document.getElementById('talent-lore-btn').style.display = 'inline-flex';
                     }
 
+                    // 渲染立繪與精選 PV 影片
                     const profileImgUrl = resolveImgUrl(talent.profile_image || talent.avatar);
                     if (profileImgUrl !== "") {
                         const imgEl = document.getElementById('talent-img');
                         imgEl.src = profileImgUrl;
                         imgEl.alt = displayName;
                         imgEl.style.display = 'block';
+                    }
+
+                    const pvEmbedUrl = resolveYoutubeEmbed(talent.pv_url);
+                    if (pvEmbedUrl !== "") {
+                        document.getElementById('talent-pv-iframe').src = pvEmbedUrl;
+                        document.getElementById('talent-pv-card').style.display = 'block';
                     }
 
                     const socialMap = {
@@ -276,12 +320,24 @@
                         }
                     });
 
-                    const storeBtn = document.getElementById('talent-store-btn');
+                    // 支援多個週邊商店（單一網址 或 多行「商店名稱：網址」）
                     if (talent.store_url && talent.store_url.trim() !== "") {
-                        storeBtn.href = talent.store_url.trim();
-                        storeBtn.style.opacity = '1';
-                        storeBtn.style.pointerEvents = 'auto';
-                        storeBtn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> 前往週邊商店';
+                        const storeLines = talent.store_url.trim().split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+                        const storeHtml = storeLines.map(line => {
+                            const urlIdx = line.indexOf('http');
+                            if (urlIdx > 0) {
+                                const label = line.slice(0, urlIdx).replace(/[:：]\s*$/, '').trim() || "前往週邊商店";
+                                const href = line.slice(urlIdx).trim();
+                                return `<a href="${href}" target="_blank" class="btn-store"><i class="fa-solid fa-cart-shopping"></i> ${label}</a>`;
+                            } else if (urlIdx === 0) {
+                                return `<a href="${line}" target="_blank" class="btn-store"><i class="fa-solid fa-cart-shopping"></i> 前往週邊商店</a>`;
+                            }
+                            return "";
+                        }).join('');
+
+                        if (storeHtml !== "") {
+                            document.getElementById('talent-store-wrap').innerHTML = storeHtml;
+                        }
                     }
 
                     const miniAvatarUrl = resolveImgUrl(talent.avatar || talent.profile_image);
