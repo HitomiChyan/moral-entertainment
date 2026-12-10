@@ -6,6 +6,7 @@
     <title>工商合作 | MORAL 寓意娛樂</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         .business-hero {
             background: linear-gradient(135deg, rgba(14, 15, 23, 0.85), rgba(142, 166, 255, 0.15)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop') center/cover;
@@ -29,11 +30,23 @@
         .feature-card h4 { color: #fff; margin-bottom: 12px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
         .feature-card p { color: var(--text-sub); font-size: 14px; line-height: 1.7; }
 
+        /* 精選工商合作案例卡片樣式 */
+        .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
+        .case-card { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+        .case-card:hover { transform: translateY(-3px); border-color: var(--moral-purple); }
+        .case-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+        .case-tag { font-size: 12px; background: rgba(196, 148, 249, 0.15); color: var(--moral-purple); padding: 3px 10px; border-radius: 20px; font-weight: bold; }
+        .case-date { font-size: 12px; color: var(--text-sub); }
+        .case-brand { font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 10px; }
+        .case-talents { font-size: 13px; color: var(--moral-pink); background: rgba(236, 72, 153, 0.08); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; line-height: 1.6; }
+        .case-summary { font-size: 14px; color: var(--text-sub); line-height: 1.6; margin-bottom: 16px; }
+        .case-link { align-self: flex-start; font-size: 13px; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); transition: background 0.2s; }
+        .case-link:hover { background: var(--moral-purple); color: #000; font-weight: bold; }
+
         .req-list { list-style-type: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
         .req-list li { padding-left: 24px; position: relative; font-size: 14.5px; color: var(--text-sub); line-height: 1.6; }
         .req-list li::before { content: "✦"; position: absolute; left: 0; color: var(--moral-purple); font-size: 12px; top: 4px; }
 
-        /* 精美引導按鈕區塊 */
         .portal-box { 
             background: linear-gradient(135deg, rgba(14, 15, 23, 0.95), rgba(142, 166, 255, 0.1)); 
             padding: 50px 30px; 
@@ -64,28 +77,9 @@
             box-shadow: 0 6px 20px rgba(196, 148, 249, 0.5);
         }
 
-        /* 側邊欄聯絡資訊與簡約頁尾樣式 */
-        .sidebar-contact-info {
-            margin-top: 24px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-color);
-            font-size: 12px;
-            color: var(--text-sub);
-            line-height: 1.6;
-        }
-        .sidebar-contact-info strong {
-            color: #fff;
-            display: block;
-            margin-bottom: 4px;
-        }
-        .site-footer {
-            margin-top: 60px;
-            padding: 30px 0;
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-sub);
-        }
+        .sidebar-contact-info { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+        .sidebar-contact-info strong { color: #fff; display: block; margin-bottom: 4px; }
+        .site-footer { margin-top: 60px; padding: 30px 0; border-top: 1px solid var(--border-color); text-align: center; font-size: 12px; color: var(--text-sub); }
     </style>
 </head>
 <body>
@@ -112,7 +106,6 @@
                 </div>
             </div>
 
-            <!-- 側邊欄清楚文字信箱 -->
             <div class="sidebar-contact-info">
                 <strong>聯絡我們 / Contact</strong>
                 信箱：moral.entertainment.co@gmail.com
@@ -154,6 +147,20 @@
                 </div>
             </div>
 
+            <!-- 精選工商合作案例區（自動從 Google Sheet 讀取） -->
+            <div class="section-block" id="case-studies-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px dashed var(--border-color); padding-bottom: 12px; margin-bottom: 20px;">
+                    <h2 style="border: none; padding: 0; margin: 0;"><i class="fa-solid fa-briefcase"></i> 精選合作案例 / CASE STUDIES</h2>
+                    <a href="https://x.com/moralentertain" target="_blank" style="font-size: 13px; color: var(--moral-purple); text-decoration: none;">
+                        <i class="fa-brands fa-x-twitter"></i> 前往官方 X 查看完整動態 ↗
+                    </a>
+                </div>
+                <div class="section-desc">以下為寓意娛樂近期執行之品牌合作與遊戲推廣實績，點擊按鈕可直接檢視官方 X 執行紀錄：</div>
+                <div id="case-grid" class="case-grid">
+                    <div style="color: var(--text-sub); font-size: 14px;">合作實績載入中...</div>
+                </div>
+            </div>
+
             <div class="section-block">
                 <h2><i class="fa-solid fa-list-check"></i> 合作流程與須知</h2>
                 <ul class="req-list">
@@ -164,7 +171,6 @@
                 </ul>
             </div>
 
-            <!-- 外部引導區塊 -->
             <div class="section-block" style="margin-bottom: 20px;">
                 <h2><i class="fa-solid fa-file-signature"></i> 填寫工商需求表單</h2>
                 <div class="section-desc">準備好讓您的品牌與寓意娛樂的創作者們擦出精彩火花了嗎？請點擊下方按鈕前往官方商務洽詢表單。</div>
@@ -176,11 +182,49 @@
                 </div>
             </div>
 
-            <!-- 簡約版頁尾 -->
             <footer class="site-footer">
                 <p>© 2026 MORAL Entertainment. All Rights Reserved.</p>
             </footer>
         </main>
     </div>
+
+    <script>
+        const CASE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR29gz3QHmhDJfFIRsoDn-fGZMjUMoVdAlO7JWTPIcvLXaAdEfycPIQmDSbxVAiILfXQ4wAVh8rwsGG/pub?gid=1879298048&single=true&output=csv&t=" + Date.now();
+
+        Papa.parse(CASE_CSV_URL, {
+            download: true,
+            header: true,
+            complete: function(results) {
+                const cases = results.data
+                    .filter(row => row.brand && row.brand.trim() !== "")
+                    .reverse(); // 最新日期的案件顯示在最前面
+
+                if (cases.length === 0) return;
+
+                document.getElementById('case-grid').innerHTML = cases.map(item => {
+                    // 把儲存格內換行（多位藝人）自動轉為「、」分隔，排版更整齊
+                    const formattedTalents = item.talents 
+                        ? item.talents.trim().split(/\r?\n/).map(t => t.trim()).filter(Boolean).join('、') 
+                        : "";
+                    const xLink = item.x_link ? item.x_link.trim() : "";
+
+                    return `
+                        <div class="case-card">
+                            <div>
+                                <div class="case-top">
+                                    ${item.category ? `<span class="case-tag">${item.category.trim()}</span>` : '<span></span>'}
+                                    ${item.date ? `<span class="case-date">${item.date.trim()}</span>` : ''}
+                                </div>
+                                <div class="case-brand">${item.brand.trim()}</div>
+                                ${formattedTalents ? `<div class="case-talents"><i class="fa-solid fa-users"></i> 合作陣容：${formattedTalents}</div>` : ''}
+                                ${item.summary ? `<div class="case-summary">${item.summary.trim().replace(/\n/g, '<br>')}</div>` : ''}
+                            </div>
+                            ${xLink ? `<a href="${xLink}" target="_blank" class="case-link"><i class="fa-brands fa-x-twitter"></i> 查看 X 執行紀錄</a>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+        });
+    </script>
 </body>
 </html>
