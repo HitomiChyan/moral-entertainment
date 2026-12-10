@@ -92,7 +92,7 @@
     </div>
 
     <script>
-        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv&t=" + Date.now();
         
         const urlParams = new URLSearchParams(window.location.search);
         const targetName = urlParams.get('name') || "愛爾梅爾";
@@ -154,7 +154,6 @@
                     }
                 });
 
-                // 處理 store_url 週邊賣場按鈕
                 const storeBtn = document.getElementById('talent-store-btn');
                 if (talent.store_url && talent.store_url.trim() !== "") {
                     storeBtn.href = talent.store_url.trim();
