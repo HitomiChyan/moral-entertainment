@@ -128,8 +128,7 @@
 
     <script>
         const PROFILE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv&t=" + Date.now();
-        // ⬇️ 請將「公告」分頁發布到網路產生的 .csv 網址貼在這裡
-        const NEWS_CSV_URL = "把公告分頁的CSV網址貼在這裡";
+        const NEWS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=1842687023&single=true&output=csv&t=" + Date.now();
         
         const urlParams = new URLSearchParams(window.location.search);
         const targetName = urlParams.get('name') || "愛爾梅爾";
@@ -143,7 +142,7 @@
             return url;
         }
 
-        // 1. 讀取藝人基本資料，並順便把頭像與全名傳給推文牆使用
+        // 1. 讀取藝人基本資料
         const profilePromise = new Promise(resolve => {
             Papa.parse(PROFILE_CSV_URL, {
                 download: true,
@@ -206,7 +205,6 @@
                         storeBtn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> 前往週邊商店';
                     }
 
-                    // 優先取首頁方形大頭貼 avatar 當作推文圓形頭像
                     const miniAvatarUrl = resolveImgUrl(talent.avatar || talent.profile_image);
                     resolve({ displayName, miniAvatarUrl });
                 }
@@ -214,56 +212,53 @@
         });
 
         // 2. 讀取推文動態牆
-        if (NEWS_CSV_URL.startsWith("http")) {
-            const cacheBustedNewsUrl = NEWS_CSV_URL + (NEWS_CSV_URL.includes('?') ? '&' : '?') + "t=" + Date.now();
-            Promise.all([
-                profilePromise,
-                new Promise(resolve => {
-                    Papa.parse(cacheBustedNewsUrl, {
-                        download: true,
-                        header: true,
-                        complete: results => resolve(results.data)
-                    });
-                })
-            ]).then(([profileInfo, newsRows]) => {
-                if (!profileInfo || !newsRows) return;
+        Promise.all([
+            profilePromise,
+            new Promise(resolve => {
+                Papa.parse(NEWS_CSV_URL, {
+                    download: true,
+                    header: true,
+                    complete: results => resolve(results.data)
+                });
+            })
+        ]).then(([profileInfo, newsRows]) => {
+            if (!profileInfo || !newsRows) return;
 
-                const myPosts = newsRows
-                    .filter(row => row.talent_name && row.talent_name.trim() === targetName.trim() && row.content && row.content.trim() !== "")
-                    .reverse(); // 最新推文排最上面
+            const myPosts = newsRows
+                .filter(row => row.talent_name && row.talent_name.trim() === targetName.trim() && row.content && row.content.trim() !== "")
+                .reverse();
 
-                if (myPosts.length === 0) return;
+            if (myPosts.length === 0) return;
 
-                const feedEl = document.getElementById('talent-tweet-feed');
-                feedEl.innerHTML = myPosts.map(post => {
-                    const postImg = resolveImgUrl(post.image);
-                    const postLink = post.link ? post.link.trim() : "";
-                    return `
-                        <article class="tweet-card">
-                            ${profileInfo.miniAvatarUrl ? `<img src="${profileInfo.miniAvatarUrl}" alt="${profileInfo.displayName}" class="tweet-avatar">` : ''}
-                            <div class="tweet-body">
-                                <div class="tweet-user-row">
-                                    <span class="tweet-author">${profileInfo.displayName}</span>
-                                    <span class="tweet-badge">OFFICIAL</span>
-                                    ${post.date ? `<span class="tweet-time">· ${post.date.trim()}</span>` : ''}
-                                </div>
-                                <div class="tweet-text">${post.content.trim().replace(/\n/g, '<br>')}</div>
-                                ${postImg ? `<div class="tweet-media"><img src="${postImg}" alt="動態附圖"></div>` : ''}
-                                ${postLink ? `
-                                    <div class="tweet-footer">
-                                        <a href="${postLink}" target="_blank" class="tweet-link-btn">
-                                            查看原文貼文 <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                        </a>
-                                    </div>
-                                ` : ''}
+            const feedEl = document.getElementById('talent-tweet-feed');
+            feedEl.innerHTML = myPosts.map(post => {
+                const postImg = resolveImgUrl(post.image);
+                const postLink = post.link ? post.link.trim() : "";
+                return `
+                    <article class="tweet-card">
+                        ${profileInfo.miniAvatarUrl ? `<img src="${profileInfo.miniAvatarUrl}" alt="${profileInfo.displayName}" class="tweet-avatar">` : ''}
+                        <div class="tweet-body">
+                            <div class="tweet-user-row">
+                                <span class="tweet-author">${profileInfo.displayName}</span>
+                                <span class="tweet-badge">OFFICIAL</span>
+                                ${post.date ? `<span class="tweet-time">· ${post.date.trim()}</span>` : ''}
                             </div>
-                        </article>
-                    `;
-                }).join('');
+                            <div class="tweet-text">${post.content.trim().replace(/\n/g, '<br>')}</div>
+                            ${postImg ? `<div class="tweet-media"><img src="${postImg}" alt="動態附圖"></div>` : ''}
+                            ${postLink ? `
+                                <div class="tweet-footer">
+                                    <a href="${postLink}" target="_blank" class="tweet-link-btn">
+                                        查看原文貼文 <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
 
-                document.getElementById('talent-feed-section').style.display = 'block';
-            });
-        }
+            document.getElementById('talent-feed-section').style.display = 'block';
+        });
     </script>
 </body>
 </html>
