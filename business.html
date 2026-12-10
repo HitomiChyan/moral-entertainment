@@ -250,7 +250,6 @@
 
     <script>
         const CASE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR29gz3QHmhDJfFIRsoDn-fGZMjUMoVdAlO7JWTPIcvLXaAdEfycPIQmDSbxVAiILfXQ4wAVh8rwsGG/pub?gid=1879298048&single=true&output=csv&t=" + Date.now();
-        // 同步讀取首頁的藝人名單試算表，自動配對藝人頭像與主頁連結
         const TALENT_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv&t=" + Date.now();
 
         function resolveRootImgUrl(raw) {
@@ -280,7 +279,6 @@
                 });
             })
         ]).then(([caseRows, talentRows]) => {
-            // 1. 建立藝人名稱 -> { avatar, link } 對照表
             talentRows.forEach(t => {
                 if (t.name && t.name.trim() !== "") {
                     const cleanName = t.name.trim();
@@ -291,7 +289,6 @@
                 }
             });
 
-            // 2. 整理並合併同品牌工商案例
             const validRows = caseRows
                 .filter(row => row.brand && row.brand.trim() !== "")
                 .reverse();
@@ -338,7 +335,6 @@
                 }
             });
 
-            // 排序規則：長期合作（波段數 >= 2）置頂並按波段數高到低排列，單波專案維持最新日期在前的順序
             allMergedBrands = Array.from(brandMap.values()).sort((a, b) => {
                 const aMulti = a.count >= 2 ? 1 : 0;
                 const bMulti = b.count >= 2 ? 1 : 0;
@@ -347,20 +343,20 @@
                 return 0;
             });
 
-            // 統計各分類數量
             allMergedBrands.forEach(b => {
                 categoryCount.set(b.category, (categoryCount.get(b.category) || 0) + 1);
             });
 
-            // 更新數據統計列
+            const featuredBrandsCount = allMergedBrands.filter(b => b.count >= 2).length;
+
             document.getElementById('stat-total-campaigns').textContent = `${validRows.length}+`;
             document.getElementById('stat-total-brands').textContent = `${allMergedBrands.length}`;
             document.getElementById('stat-total-categories').textContent = `${categoryCount.size} 大領域`;
             document.getElementById('case-stats-bar').style.display = 'grid';
 
-            // 渲染分類篩選頁籤
+            // 第一個頁籤改為「長期合作」，預設啟用並顯示長期合作案例
             const tabsEl = document.getElementById('case-filter-tabs');
-            let tabsHtml = `<button class="filter-btn active" data-cat="ALL">全部實績 <span class="filter-count">(${allMergedBrands.length})</span></button>`;
+            let tabsHtml = `<button class="filter-btn active" data-cat="FEATURED">長期合作 <span class="filter-count">(${featuredBrandsCount})</span></button>`;
             categoryCount.forEach((cnt, cat) => {
                 tabsHtml += `<button class="filter-btn" data-cat="${cat}">${cat} <span class="filter-count">(${cnt})</span></button>`;
             });
@@ -375,18 +371,17 @@
                 });
             });
 
-            renderBrandCards("ALL");
+            renderBrandCards("FEATURED");
         });
 
         function renderBrandCards(selectedCategory) {
-            const filtered = selectedCategory === "ALL" 
-                ? allMergedBrands 
+            const filtered = selectedCategory === "FEATURED" 
+                ? allMergedBrands.filter(b => b.count >= 2)
                 : allMergedBrands.filter(b => b.category === selectedCategory);
 
             document.getElementById('case-grid').innerHTML = filtered.map(item => {
                 const isFeatured = item.count >= 2;
                 
-                // 生成帶有圓形頭像的藝人徽章
                 const talentChipsHtml = Array.from(item.talentsSet).map(name => {
                     const info = talentLookup.get(name);
                     const avatarHtml = (info && info.avatar)
