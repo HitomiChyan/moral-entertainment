@@ -79,7 +79,7 @@
                         <a href="#" class="talent-social-icon" style="background:#5865F2; color:#fff;" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
                     </div>
 
-                    <a href="#" class="btn-store" target="_blank" style="opacity: 0.5; pointer-events: none;">
+                    <a id="talent-store-btn" href="#" class="btn-store" target="_blank" style="opacity: 0.5; pointer-events: none;">
                         <i class="fa-solid fa-cart-shopping"></i> 週邊商店建置中...
                     </a>
                 </div>
@@ -94,7 +94,6 @@
     <script>
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv";
         
-        // 自動從網址讀取 ?name=xxx，若未指定則預設為愛爾梅爾
         const urlParams = new URLSearchParams(window.location.search);
         const targetName = urlParams.get('name') || "愛爾梅爾";
 
@@ -123,7 +122,6 @@
                     descEl.style.display = 'block';
                 }
 
-                // 若未填 profile_image，自動嘗試沿用首頁的 avatar 圖片
                 let rawImg = (talent.profile_image && talent.profile_image.trim() !== "") ? talent.profile_image.trim() : (talent.avatar ? talent.avatar.trim() : "");
                 if (rawImg !== "") {
                     const driveMatch = rawImg.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -155,6 +153,15 @@
                         icon.style.display = 'flex';
                     }
                 });
+
+                // 處理 store_url 週邊賣場按鈕
+                const storeBtn = document.getElementById('talent-store-btn');
+                if (talent.store_url && talent.store_url.trim() !== "") {
+                    storeBtn.href = talent.store_url.trim();
+                    storeBtn.style.opacity = '1';
+                    storeBtn.style.pointerEvents = 'auto';
+                    storeBtn.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> 前往週邊商店';
+                }
             }
         });
     </script>
