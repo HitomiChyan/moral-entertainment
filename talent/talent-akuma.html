@@ -7,6 +7,8 @@
     <!-- ⬇️ 修正：往上一層讀取根目錄的 style.css -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- 引入 CSV 解析套件 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <style>
         .profile-header { display: flex; gap: 40px; background: var(--surface); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 40px; align-items: flex-start; }
         .profile-avatar { width: 400px; max-width: 100%; height: auto; object-fit: contain; border-radius: 12px; border: 2px solid var(--moral-purple); background: #1a1a24; }
@@ -114,5 +116,59 @@
             </footer>
         </main>
     </div>
+
+    <script>
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQGSHChTjSQyyfec_2ukO1WxSZ8xmY06t8ndroWBd9TfdSlcxgldUPggBqecQSFEZz8-nacp_gxKf16/pub?gid=0&single=true&output=csv";
+        const TARGET_NAME = "愛爾梅爾";
+
+        Papa.parse(SHEET_CSV_URL, {
+            download: true,
+            header: true,
+            complete: function(results) {
+                const talent = results.data.find(row => row.name && row.name.trim() === TARGET_NAME);
+                if (!talent) return;
+
+                if (talent.full_name && talent.full_name.trim() !== "") {
+                    document.title = `${talent.full_name.trim()} | MORAL 寓意娛樂`;
+                    document.querySelector('.profile-info h1').textContent = talent.full_name.trim();
+                }
+                if (talent.status && talent.status.trim() !== "") {
+                    document.querySelector('.profile-info p span').textContent = talent.status.trim();
+                }
+                if (talent.desc && talent.desc.trim() !== "") {
+                    document.querySelector('.profile-desc').innerHTML = talent.desc.trim().replace(/\n/g, '<br>');
+                }
+                if (talent.profile_image && talent.profile_image.trim() !== "") {
+                    let imgUrl = talent.profile_image.trim();
+                    // 若貼入 Google Drive 分享連結，自動轉換為可嵌入的直連網址
+                    const driveMatch = imgUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                    if (driveMatch) {
+                        imgUrl = `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+                    }
+                    document.querySelector('.profile-avatar').src = imgUrl;
+                }
+
+                const socialMap = {
+                    'YouTube': talent.youtube,
+                    'Twitch': talent.twitch,
+                    'X (Twitter)': talent.x,
+                    'Instagram': talent.instagram,
+                    'Threads': talent.threads,
+                    'Discord': talent.discord
+                };
+
+                document.querySelectorAll('.talent-social-icon').forEach(icon => {
+                    const platform = icon.getAttribute('title');
+                    const link = socialMap[platform];
+                    if (link && link.trim() !== "") {
+                        icon.href = link.trim();
+                        icon.style.display = 'flex';
+                    } else {
+                        icon.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
