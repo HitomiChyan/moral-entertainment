@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作人員招募 | MORAL 寓意娛樂</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .recruit-hero {
+            background: linear-gradient(135deg, rgba(14, 15, 23, 0.9), rgba(168, 85, 247, 0.16));
+            padding: 48px 36px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(196, 148, 249, 0.35);
+            margin-bottom: 32px;
+        }
+        .recruit-hero h1 { color: #fff; font-size: 30px; margin-bottom: 12px; letter-spacing: 2px; }
+        .recruit-hero p { color: var(--text-sub); font-size: 15px; max-width: 640px; margin: 0 auto; line-height: 1.8; }
+
+        /* 履歷表卡片容器 */
+        .resume-form-card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 36px 40px;
+            margin-bottom: 36px;
+        }
+        .resume-section {
+            margin-bottom: 32px;
+            padding-bottom: 28px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        .resume-section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 12px;
+            padding-bottom: 0;
+        }
+        .resume-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .resume-section-title i { color: var(--moral-pink); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 22px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #e4e4e7;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .req-mark { color: var(--moral-pink); font-weight: bold; }
+        .form-hint { font-size: 12px; color: var(--text-sub); margin-top: 2px; line-height: 1.5; }
+
+        .form-input, .form-select, .form-textarea {
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 11px 14px;
+            color: #fff;
+            font-size: 14.5px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--moral-purple);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+        }
+        .form-textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+        .form-select option { background: #161724; color: #fff; }
+
+        /* 核取方塊膠囊群組 */
+        .checkbox-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+        .pill-option { position: relative; cursor: pointer; }
+        .pill-option input { position: absolute; opacity: 0; cursor: pointer; }
+        .pill-option span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            color: var(--text-sub);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .pill-option input:checked + span {
+            background: rgba(168, 85, 247, 0.22);
+            border-color: var(--moral-pink);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* 送出按鈕列 */
+        .submit-bar {
+            margin-top: 28px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-submit-primary {
+            background: var(--moral-gradient);
+            color: #050508;
+            border: none;
+            padding: 14px 34px;
+            border-radius: 30px;
+            font-size: 15.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 16px rgba(196, 148, 249, 0.3);
+        }
+        .btn-submit-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(196, 148, 249, 0.5); }
+
+        .btn-submit-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #f4f4f5;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 13px 26px;
+            border-radius: 30px;
+            font-size: 14.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+        .btn-submit-secondary:hover { border-color: var(--moral-purple); background: rgba(168, 85, 247, 0.15); color: #fff; }
+
+        .copy-toast {
+            margin-top: 14px;
+            text-align: center;
+            font-size: 13.5px;
+            color: #86efac;
+            display: none;
+        }
+
+        .sidebar-contact-info { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-sub); line-height: 1.6; }
+        .sidebar-contact-info strong { color: #fff; display: block; margin-bottom: 4px; }
+        .site-footer { margin-top: 60px; padding: 30px 0; border-top: 1px solid var(--border-color); text-align: center; font-size: 12px; color: var(--text-sub); }
+
+        @media (max-width: 720px) {
+            .resume-form-card { padding: 24px 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="index.html"><img src="images/IMG_7225.png" alt="MORAL" class="sidebar-logo"></a>
+            <ul class="nav-menu">
+                <li><a href="index.html">首頁 / Home</a></li>
+                <li><a href="business.html">工商合作 / Business</a></li>
+                <li><a href="guidelines.html">社群規範 / Guidelines</a></li>
+                <li><a href="audition.html">藝人徵選 / Audition</a></li>
+                <li><a href="partner.html">合作夥伴 / Partner</a></li>
+            </ul>
+            <div class="official-socials">
+                <div class="social-title">OFFICIAL LINKS</div>
+                <div class="social-grid">
+                    <a href="https://www.facebook.com/profile.php?id=61594036010677" class="social-icon" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/moral.entertainment.co/" class="social-icon" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.threads.com/@moral.entertainment.co" class="social-icon" target="_blank"><i class="fa-brands fa-threads"></i></a>
+                    <a href="https://x.com/moralentertain" class="social-icon" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://discord.gg/QrUsnqxXQa" class="social-icon" target="_blank"><i class="fa-brands fa-discord"></i></a>
+                    <a href="https://www.twitch.tv/moralentertainment" class="social-icon" target="_blank"><i class="fa-brands fa-twitch"></i></a>
+                    <a href="mailto:moral.entertainment.co@gmail.com" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="sidebar-contact-info">
+                <strong>聯絡我們 / Contact</strong>
+                信箱：moral.entertainment.co@gmail.com
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="recruit-hero">
+                <h1>工作人員 / 專案夥伴履歷表</h1>
+                <p>歡迎對虛擬娛樂、實況與創作者經紀有熱情的你加入 MORAL 寓意娛樂！<br>填妥以下履歷資料後，可直接產生正式應徵信件寄送至官方信箱，或一鍵複製傳送至 Discord。</p>
+            </div>
+
+            <form id="resume-form" class="resume-form-card">
+                <!-- 第一部分：基本資料 -->
+                <div class="resume-section">
+                    <div class="resume-section-title">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>一、基本資料 / Basic Info</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="r-name">姓名 / 暱稱 <span class="req-mark">*</span></label>
+                            <input type="text" id="r-name" class="form-input" placeholder="例如：王小明 / 小明" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="r-age">年齡區間 <span class="req-mark">*</span></label>
+                            <select id="r-age" class="form-select" required>
+                                <option value="18歲以上">18 歲以上</option>
+                                <option value="未滿18歲（需法定代理人同意）">未滿 18 歲（需法定代理人同意）</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="r-email">聯絡信箱 <span class="req-mark">*</span></label>
+                            <input type="email" id="r-email" class="form-input" placeholder="example@gmail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="r-discord">Discord ID <span class="req-mark">*</span></label>
+                            <input type="text" id="r-discord" class="form-input" placeholder="例如：username" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第二部分：應徵職務與合作型態 -->
+                <div class="resume-section">
+                    <div class="resume-section-title">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>二、應徵職務與合作型態 / Position</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label">想應徵的職務（可複選） <span class="req-mark">*</span></label>
+                            <div class="checkbox-pills" id="r-roles">
+                                <label class="pill-option"><input type="checkbox" value="藝人經紀 / 營運助理"><span>藝人經紀 / 營運助理</span></label>
+                                <label class="pill-option"><input type="checkbox" value="商務接洽 / 工商窗口"><span>商務接洽 / 工商窗口</span></label>
+                                <label class="pill-option"><input type="checkbox" value="短影音 / 精華剪輯師"><span>短影音 / 精華剪輯師</span></label>
+                                <label class="pill-option"><input type="checkbox" value="社群小編 / 宣傳企劃"><span>社群小編 / 宣傳企劃</span></label>
+                                <label class="pill-option"><input type="checkbox" value="平面設計 / 美術 / 特效"><span>平面設計 / 美術 / 特效</span></label>
+                                <label class="pill-option"><input type="checkbox" value="直播場控 / 技術支援"><span>直播場控 / 技術支援</span></label>
+                                <label class="pill-option"><input type="checkbox" value="其他"><span>其他（於備註說明）</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="r-type">希望的合作型態 <span class="req-mark">*</span></label>
+                            <select id="r-type" class="form-select" required>
+                                <option value="論件計酬 / 專案外包（SOHO）">論件計酬 / 專案外包（SOHO）</option>
+                                <option value="兼職 / 遠端排班">兼職 / 遠端排班</option>
+                                <option value="正職（視未來編制而定）">正職（視未來編制而定）</option>
+                                <option value="皆可討論">皆可討論</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="r-date">最早可配合日期</label>
+                            <input type="text" id="r-date" class="form-input" placeholder="例如：隨時 / 2027年1月">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第三部分：經歷與作品集 -->
+                <div class="resume-section">
+                    <div class="resume-section-title">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>三、經歷與作品集 / Experience & Portfolio</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label class="form-label" for="r-exp">相關工作經驗或經歷 <span class="req-mark">*</span></label>
+                            <textarea id="r-exp" class="form-textarea" placeholder="請簡述過去是否接觸過 VTuber、實況圈、行銷、剪輯、社群經營或相關專案經驗（若無相關經驗但有熱忱也歡迎說明）。" required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">常用軟體或工具（可複選）</label>
+                            <div class="checkbox-pills" id="r-tools">
+                                <label class="pill-option"><input type="checkbox" value="Premiere Pro / AE"><span>Premiere Pro / AE</span></label>
+                                <label class="pill-option"><input type="checkbox" value="DaVinci / 剪映"><span>DaVinci / 剪映</span></label>
+                                <label class="pill-option"><input type="checkbox" value="Photoshop / Illustrator"><span>Photoshop / Illustrator</span></label>
+                                <label class="pill-option"><input type="checkbox" value="Canva"><span>Canva</span></label>
+                                <label class="pill-option"><input type="checkbox" value="Google Workspace / Notion"><span>Google 試算表 / Notion</span></label>
+                                <label class="pill-option"><input type="checkbox" value="OBS Studio"><span>OBS Studio</span></label>
+                                <label class="pill-option"><input type="checkbox" value="Meta / Google / X 廣告後台"><span>Meta / Google / X 廣告後台</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="r-portfolio">作品集 / 履歷連結</label>
+                            <textarea id="r-portfolio" class="form-textarea" style="min-height: 80px;" placeholder="請貼上 YouTube、Google 雲端硬碟、Behance 或 X 作品連結"></textarea>
+                            <span class="form-hint">提醒：若使用 Google 雲端硬碟，請先開啟「知道連結的任何人皆可檢視」。</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 第四部分：配合時段與期望待遇 -->
+                <div class="resume-section">
+                    <div class="resume-section-title">
+                        <i class="fa-solid fa-clock"></i>
+                        <span>四、配合時段與期望待遇 / Availability & Rate</span>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="r-time">每週可配合時間與時段 <span class="req-mark">*</span></label>
+                            <input type="text" id="r-time" class="form-input" placeholder="例如：平日晚間 19:00–23:00，每週約15小時" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="r-rate">期望報酬 / 報價方式 <span class="req-mark">*</span></label>
+                            <input type="text" id="r-rate" class="form-input" placeholder="例如：時薪/月薪範圍，或單支短片報價" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="r-note">自我推薦 / 備註</label>
+                            <textarea id="r-note" class="form-textarea" style="min-height: 90px;" placeholder="還有什麼想讓我們知道的優勢、常看的 VTuber 類型或想問的問題都可以寫在這裡！"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-bar">
+                    <button type="submit" class="btn-submit-primary">
+                        <i class="fa-solid fa-paper-plane"></i> 產生履歷並寄送至官方信箱
+                    </button>
+                    <button type="button" id="btn-copy-resume" class="btn-submit-secondary">
+                        <i class="fa-regular fa-copy"></i> 一鍵複製履歷內容
+                    </button>
+                </div>
+                <div id="copy-toast" class="copy-toast"><i class="fa-solid fa-check-circle"></i> 已複製完整履歷文字，可直接貼上至 Discord 或信箱寄出！</div>
+            </form>
+
+            <footer class="site-footer">
+                <p>© 2026 MORAL Entertainment. All Rights Reserved.</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function getCheckedValues(containerId) {
+            return Array.from(document.querySelectorAll(`#${containerId} input:checked`)).map(el => el.value);
+        }
+
+        function buildResumeText() {
+            const name = document.getElementById('r-name').value.trim();
+            const age = document.getElementById('r-age').value;
+            const email = document.getElementById('r-email').value.trim();
+            const discord = document.getElementById('r-discord').value.trim();
+            const roles = getCheckedValues('r-roles');
+            const type = document.getElementById('r-type').value;
+            const startDate = document.getElementById('r-date').value.trim() || '未填寫';
+            const exp = document.getElementById('r-exp').value.trim();
+            const tools = getCheckedValues('r-tools');
+            const portfolio = document.getElementById('r-portfolio').value.trim() || '無';
+            const time = document.getElementById('r-time').value.trim();
+            const rate = document.getElementById('r-rate').value.trim();
+            const note = document.getElementById('r-note').value.trim() || '無';
+
+            return {
+                subject: `【工作人員應徵】${name} - ${roles.join(' / ') || '綜合職務'}`,
+                body: `您好，我是 ${name}，以下為我的應徵履歷資料：\n\n` +
+                      `【一、基本資料】\n` +
+                      `姓名／暱稱：${name}\n` +
+                      `年齡區間：${age}\n` +
+                      `聯絡信箱：${email}\n` +
+                      `Discord ID：${discord}\n\n` +
+                      `【二、應徵職務與合作型態】\n` +
+                      `應徵職務：${roles.join('、') || '未勾選'}\n` +
+                      `合作型態：${type}\n` +
+                      `最早可配合日期：${startDate}\n\n` +
+                      `【三、經歷與作品集】\n` +
+                      `相關經驗：\n${exp}\n\n` +
+                      `常用軟體／工具：${tools.join('、') || '未勾選'}\n` +
+                      `作品集／履歷連結：\n${portfolio}\n\n` +
+                      `【四、配合時段與期望待遇】\n` +
+                      `每週可配合時段：${time}\n` +
+                      `期望報酬／報價：${rate}\n` +
+                      `自我推薦／備註：\n${note}\n`
+            };
+        }
+
+        document.getElementById('resume-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const roles = getCheckedValues('r-roles');
+            if (roles.length === 0) {
+                alert('請至少勾選一項想應徵的職務！');
+                return;
+            }
+            const { subject, body } = buildResumeText();
+            const mailtoUrl = `mailto:moral.entertainment.co@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+        });
+
+        document.getElementById('btn-copy-resume').addEventListener('click', function() {
+            const { subject, body } = buildResumeText();
+            const fullText = `${subject}\n\n${body}`;
+            navigator.clipboard.writeText(fullText).then(() => {
+                const toast = document.getElementById('copy-toast');
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 3500);
+            });
+        });
+    </script>
+</body>
+</html>
